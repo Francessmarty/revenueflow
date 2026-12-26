@@ -1,0 +1,7 @@
+domain,seats,used,urgent_cases,renewal_days,invoice
+lumen.example,30,30,2,10,paid
+dune.example,25,25,0,80,paid
+slate.example,80,62,0,8,paid
+river.example,25,10,0,76,overdue
+haven.example,10,4,0,90,paid
+lake.example,20,20,0,64,paid

@@ -1,0 +1,11 @@
+domain,person,role,mailbox,verification,profile,opt_out
+bayline.example,Ari,Operations,ari@bayline.example,verified,profile-01,no
+bayline.example,Kai,Finance,kai@bayline.example,verified,profile-02,no
+parcel.example,Sol,Operations,sol@parcel.example,unknown,profile-03,no
+ferry.example,Lumi,Operations,,missing,profile-04,no
+orchid.example,Kit,Operations,kit@orchid.example,verified,profile-05,yes
+peak.example,Rue,Operations,rue@peak.example,verified,profile-06,no
+june.example,Jo,Operations,,, ,no
+finch.example,Sam,Operations,sam@finch.example,verified,profile-08,no
+lumen.example,Lee,Operations,lee@lumen.example,invalid,profile-09,no
+field.example,Remy,Operations,remy@field.example,verified,profile-10,no

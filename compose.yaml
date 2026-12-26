@@ -1,0 +1,25 @@
+name: revenueflow-public
+services:
+  pipeline:
+    build: .
+    image: revenueflow-public:local
+    volumes:
+      - results:/app/runtime
+  dashboard:
+    image: revenueflow-public:local
+    pull_policy: never
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+    volumes:
+      - results:/app/runtime:ro
+    ports:
+      - "127.0.0.1:8512:8501"
+    command: ["python","-m","streamlit","run","dashboard.py","--server.address=0.0.0.0","--server.headless=true"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+volumes:
+  results:

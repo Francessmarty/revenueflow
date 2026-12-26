@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!engine/
+!sql/
+!samples/
+!.streamlit/
+!main.py
+!dashboard.py
+**/__pycache__/
+**/*.pyc
+**/secrets.toml

@@ -1,0 +1,5 @@
+event_id,domain,event
+A01,peak.example,sent
+A02,peak.example,positive_reply
+A02,peak.example,positive_reply
+A03,finch.example,sent

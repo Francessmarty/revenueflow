@@ -1,0 +1,17 @@
+.env*
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.duckdb*
+runtime/
+*.log
+.DS_Store
+*.zip
+credentials*/
+.*credential*/
+.sf/
+.sfdx/
+.streamlit/secrets.toml
+*.pem
+*.key
