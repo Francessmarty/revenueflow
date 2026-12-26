@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
@@ -17,16 +17,33 @@ jobs:
       - run: python main.py && python main.py --status
       - run: docker compose config -q && docker compose build pipeline
       - run: docker compose up -d --no-build
-      - name: Check dashboard and compare container results
+      - name: Wait for Streamlit on the published port
+        timeout-minutes: 2
+        shell: bash
         run: |
-          curl --fail --retry 15 --retry-delay 2 --retry-connrefused http://127.0.0.1:8512/_stcore/health
+          url=http://127.0.0.1:8512/_stcore/health
+          deadline=$((SECONDS + 90))
+          while (( SECONDS < deadline )); do
+            if response=$(curl -fsS --connect-timeout 2 --max-time 4 "$url") && [[ "$response" == "ok" ]]; then
+              echo "Streamlit is ready"
+              exit 0
+            fi
+            echo "Dashboard not ready yet, retrying in 2 seconds"
+            sleep 2
+          done
+          echo "::error::Streamlit did not return ok on port 8512 within 90 seconds"
+          exit 1
+      - name: Compare native and container snapshots
+        run: |
           docker compose exec -T dashboard cat runtime/snapshot.json > /tmp/container.json
           cmp runtime/snapshot.json /tmp/container.json
       - if: failure()
-        run: docker compose logs
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color
       - if: always()
         run: docker compose down
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: fictional-results
           path: |
